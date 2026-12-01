@@ -1,6 +1,6 @@
 # VIVIA — Strategic overview (single source of truth)
 
-_Created 2026-10-10; updated 2026-10-10 after deliverables `01`–`10`. Every claim is tagged:_
+_Created 2026-10-10; updated 2026-12-01 (Base44 review and closed-test preparation). Earlier update 2026-10-10 after deliverables `01`–`10`. Every claim is tagged:_
 **[V]** verified (source recorded) · **[E]** estimate (method shown) · **[A]** assumption · **[H]** hypothesis · **[R]** recommendation · **[U]** unknown.
 
 ## 1. Where things stand (verified by inspecting the repository)
@@ -16,7 +16,7 @@ _Created 2026-10-10; updated 2026-10-10 after deliverables `01`–`10`. Every cl
 | Map data | Demo places are fictional; real coverage unmeasured | [V]/[U] |
 | Privacy/regulatory | Wellness position by design. No DPIA, security review, clinical review, privacy notice, terms or legal advice | [V] |
 | Design | Violet brand; Figma Make prototype (25 screens); Map, Tell VIVIA, Profile, Health Memory screens ported; **Home not yet aligned** | [V] |
-| Base44 app | **Chosen by the founder (2026-10-10) as the product codebase.** Reported "ready for the App Store"; **not inspected**: security, hosting, data handling and features unknown. Review plan in `11` | [U] |
+| Base44 app | **The product codebase (D10).** Second review done 2026-11-23 to 2026-12-01 (`11` A6, Part C): deletion, export, AI-off, consent, minimisation and map changes are in a Base44 checkpoint, **not published**; the cross-account access test, data region, DPA and DPIA are **not done**. Not cleared for real patients | [V]/[U] |
 | Revenue, paying customers, retention, acquisition cost, willingness to pay | **None demonstrated** | [V] |
 
 ## 2. Key conclusions from the ten strategy files
@@ -50,14 +50,16 @@ _Created 2026-10-10; updated 2026-10-10 after deliverables `01`–`10`. Every cl
 | D10 | **The Base44 app is the product codebase**, subject to the review in `11` before any real data, waitlist or public claim | **Decided 2026-10-10 (F3)**; supersedes assumption A4 in `10` |
 | D11 | **Obtain legal and regulatory advice** (brief in `11` Part B) | **Decided 2026-10-10 (F4)** |
 | D12 | **Hard budget cap ≈ €2,400 for 90 days, released by phase; founder time < 10 h/week; stop rules in `10` §1b** | **Decided 2026-10-10 (F5)** |
+| D13 | **Closed test: 6 weeks, 15-25 patients (the legal draft says fewer than 20), invited adults in Italy**, with a consent screen (health data, age and terms required; testimonials, recontact and launch notice optional) | **Decided 2026-11/12 by the founder; implemented in preview, not published** |
+| D14 | **Generative AI off for the whole test**, in the app and on the server | **Implemented 2026-12-01 (preview)** |
 
 ## 4. Open questions (ranked)
 
 1. **Will a clinic, association or funder actually sponsor a pilot?** (patients are not the payer to test; D9) [U]
-2. **Does the Base44 app pass the review in `11`?** Code review done 2026-10-11 (`11` A5): **6 high-severity fails** (fake document extraction, demo data with data_sharing seeded into real accounts, dead share link, no health-data consent, ungated LLM data flows, AI-generated places in the shared table) and 5 medium. Stop rule 3 is active: no users/waitlist on that app until fixed. Hosting, DPA, password policy remain unknown. [V]
+2. **Does the Base44 app pass the review in `11`?** Code review 2026-10-11 found 6 high fails; most are now hidden or closed in the preview (`11` A6). **Still open:** cross-account access test, public-readable community tables, data region and DPA, files not deleted with the account, analytics without consent, possible advice-like wording. Stop rule 3 stays active for real patients until these and the `11` Part C checklist are closed and the changes are published. [V]
 3. Will people keep using it for at least two weeks? [U]
 4. Will clinicians read a patient-prepared summary and under what conditions? [U]
-5. Is the wellness position legally sound for the claims actually made? Legal and regulatory advice not yet obtained. [U]
+5. Is the wellness position legally sound for the claims actually made? A legal working document exists (`11` Part C) but lists critical items still open, including the medical-device qualification and a DPIA. [U]
 6. Is map/stoma data good enough in the target cities? [U]
 7. Can the Claude-based extraction be made accurate enough, with a clinician check? [U]
 8. Trademark, domain and app-store availability for the name "VIVIA". [U]
@@ -81,12 +83,13 @@ Web pages could not be opened in this environment; sourced figures come from **s
 
 | File | Status |
 |---|---|
-| `00` | This file |
+| `00` | This file (updated 2026-12-01) |
+| `11` | Review plan (2026-10-10), results A5 (2026-10-11), A6 and Part C (2026-12-01) |
 | `01`–`10` | **Drafted 2026-10-10.** All depend on hypotheses until interviews are done; update after each result |
 
 ## 8. Most important next decision
 
-**Give the Base44 app (or its export and screenshots) for the review in `11`, and approve the Phase 1 budget (≤ €900).** Everything else in Phase 1 (interviews, association and clinician conversations, landing page, place audit) can start without it, but no waitlist, claim or real data should go out until the review passes.
+**Close the legal checklist before enrolling anyone** (`11` Part C): read Base44's DPA and the Data residency setting, run the two-account access test, settle DPIA and medical-device qualification with counsel, fill the 13 open points. Then publish the preview. Also decide: public-readable reviews (restrict or reword), medication names (keep or drop), and which pricing model the deck and the app follow. Interviews, association and clinician conversations and the landing page can continue meanwhile.
 
 ## 9. Consequences of the founder's decisions (2026-10-10)
 
@@ -94,3 +97,4 @@ Web pages could not be opened in this environment; sourced figures come from **s
 - **The tests, security work, export/deletion and privacy controls built in the repository do not transfer** to the Base44 app.
 - **With ≈ €2,400 and < 10 h/week, the 90 days can validate demand, sponsor interest and usability; they cannot validate retention with real health data** (needs a funded, legally reviewed pilot, decided at Gate 2).
 - **Contradiction logged:** `docs/ROADMAP.md`, `docs/DEPLOYMENT.md` and the launch checklist assume the repository is the product. They stay accurate for the repository; **they are not a description of the Base44 app.**
+- **2026-12-01:** the closed-test preparation (consent, minimisation, export, deletion, AI off, legal texts) exists only in the Base44 app preview. The repository holds the draft texts (`vivia/legal-draft/`) and the access-check script (`vivia/scripts/base44-rls-check.mjs`), not the app code.

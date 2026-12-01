@@ -1,6 +1,6 @@
 # 11 — Base44 app review and brief for legal/regulatory counsel
 
-_Date: 2026-10-10. Created after founder decisions F3 (the Base44 app is the product) and F4 (obtain legal and regulatory advice) in `10` §1b. Tags: [V] verified · [H] hypothesis · [U] unknown._
+_Date: 2026-10-10; updated 2026-12-01 (A6, Part C). Created after founder decisions F3 (the Base44 app is the product) and F4 (obtain legal and regulatory advice) in `10` §1b. Tags: [V] verified · [H] hypothesis · [U] unknown._
 
 > **Status of the Base44 app: not inspected.** No URL, export, screenshots or access has been provided in this project. **Nothing is known or claimed here about its security, hosting, data handling, features or quality.** This file is a review plan and a brief, to be completed when access exists. The founder reported that it is "ready for the App Store"; that statement is **unverified**.
 
@@ -83,6 +83,42 @@ App: "VIVIA (Copy)", id `6ac8acfbbe067aec5260f40f`. Static review of code, entit
 
 Consequence: hard stop rule 3 in `10` is active. **No users, waitlist or public claim on this app until items 1–6 are fixed** (30-day fix window). Items 1–3 and 6 are fixable inside the app; 4–5 also need counsel input.
 
+### A6. Second review and fixes (2026-11-23 to 2026-12-01, via the Base44 MCP connector)
+
+Scope: the Base44 app "VivIAmeglio" (id `6ac8acfbbe067aec5260f40f`), code and entity schemas, plus anonymous (no-login) read probes against the live API. Everything below is in a Base44 checkpoint on `main`; **nothing has been published** since the map and consent changes. No cross-account test was run (see "Not verified").
+
+**Fixed in code (preview only) [V]**
+| Area | Change |
+|---|---|
+| Account deletion | `deleteAccount` now also removes DoseLog, Appointment, DeviceReading (including rows owned by `user_id`, written by the Apple sync), PlaceSuggestion, ConsentLog and PushSubscription. Base44Purchase is kept on purpose (tax record). **Uploaded files in storage are not deleted** (no API known). |
+| Export | "Export my data" gives JSON and a flat CSV (entity, record, field, value) with every entity of the person; other people's community content is excluded. |
+| AI | `findNearbyBathrooms` disabled (HTTP 410). All AI features are off by flag, the settings switch is hidden, and the server (`base44/shared/access.ts`, `AI_FEATURES_ENABLED = false`) refuses every AI call whatever consent is stored. |
+| Demo data, share link | Fake-data seeding (`DEMO_SEED`) and the share link (`SHARE_LINK`) are off by flag. **The code is hidden, not removed.** The fake document extraction (A5 item 1) sits behind `DOCUMENTS = false`; not re-reviewed line by line. |
+| Consent | Gate before any screen: health data, age 18+ and terms required; testimonials, recontact and launch notice optional and never pre-selected. Saves the wording version (`TEST-2026-12-v2`), date and choices on `Consent`, and appends every acceptance or change to `ConsentLog`. |
+| Minimisation | Daily check-in asks only stools, blood, urgency, pain, fatigue and a note (`CHECKIN_EXTRAS = false`); mood, stress, sleep, food and "medication taken" are hidden and no longer saved with invented defaults (schema defaults removed; Home, PDF and summary show a dash, not a made-up 5/10). Emergency card fields are marked optional. **Medication names are untouched, pending the founder's decision** (Medication.name, Reminder.label, EmergencyCard.medications, DoseLog.medication_name). |
+| Medical-device notice | One fixed sentence ("VIVIA non è un dispositivo medico, non fa diagnosi e non sostituisce il tuo medico.", EN equivalent) in the footer, the PDF and next to check-in, diary, reminders, summary, emergency card and onboarding. FR/ES/DE/AR still carry the older wording. |
+| Map | New map (four lists, venues that may have a bathroom, community reports, "take me to the nearest", offline cache). Data from OpenStreetMap, no AI. New entity `PlaceSuggestion` (public to read, coordinates rounded to about 10 m). |
+| PDF | New doctor summary design; the preview button opens the same PDF. |
+
+**Access control [V by reading; U by test]**
+- Every personal entity has `read/create/update/delete = created_by_id equals the user`. Anonymous reads of CheckIn, MemoryItem, Consent, ConsentLog, EmergencyCard, Reminder, Medication, CareSummary, DocUpload, DeviceReading, PushSubscription, PushConfig, Base44Purchase, AiUsageLog returned **zero rows**; `User` returned 401. An empty result does not by itself prove isolation between two signed-in users.
+- **Readable without any account [V]:** `Place`, `PlaceReview`, `PlaceSuggestion`, `CommunityPost`, `CommunityReply` (alias, emoji, text, `created_by_id`; no email). This **contradicts** the draft notice that reviews are "visible to trial participants only".
+- **Not verified:** a signed-in user A reading or changing user B's records. The script `vivia/scripts/base44-rls-check.mjs` does it with two test accounts and their tokens; it has only been syntax-checked. Registration refuses undeliverable email addresses, so test accounts need real mailboxes.
+
+**Where Base44 stores data [U]**
+- Base44's documentation says its servers are in the United States and workspace data is stored there by default; a workspace "Data residency" setting lets the owner pick a region. It controls storage, not processing; uploaded files, account and billing data stay in the US; apps created before 16 April 2026 must be cloned to use it. The security page names SOC 2 Type II and ISO 27001. A DPA and a sub-processor list exist (including Supabase, Mongo, Render, GCP, OpenAI, Anthropic, Wix).
+- **Not confirmed for this app:** the region actually set, the sub-processors in use, transfers outside the EEA, and the DPA text. The counsel documents say "EU hosting reported, not contractually verified". **To do by the founder:** read Workspace Settings, read the DPA, get written confirmation from Base44.
+
+**Still open [V]**
+1. Cross-account access test (above).
+2. Public-readable community tables vs. the privacy notice (restrict access or change the wording).
+3. Files in storage are not deleted with the account.
+4. Analytics events (`user_registered`, `checkin_created`) are sent without checking the `analytics` consent.
+5. Wording that may read as advice or a clinical claim, not rewritten: the weekly insight on Home ("pain is X points higher than last week"; stress and sleep correlations for old data), the dormant landing copy "diagnosi più rapide" and "capisci i tuoi pattern prima della prossima riacutizzazione" (`landingContent.js`), the "activity" bands (remission / mild / moderate / high) in the Treatment area (off), the example "La dose attuale è ancora giusta per me?", and "Coach"/"Evita"/"Consiglio" labels (off). The scan covered only part of the Italian dictionary and a few screens; Home, FAQ, Pricing and the English texts were not read in full.
+6. Pricing and Premium are still visible in the app; whether payments are live is unknown. The association deck shows a freemium model that differs from the app's plans (EUR 6.99 per month, EUR 59.99 per year, 7-day trial).
+
+Consequence for hard stop rule 3 in `10`: items 1-6 of A5 are hidden or closed in the preview, **but the app is not cleared for real patients** until the open items above and the Part C checklist are closed and the changes are published.
+
 ---
 
 ## Part B — Brief for legal and regulatory counsel (decision F4)
@@ -133,3 +169,29 @@ This repository's `docs/COMPLIANCE.md`, `docs/SECURITY.md`, `docs/LAUNCH_CHECKLI
 
 ### Outputs expected
 A short written memo with: the legal basis and consent wording; controller/processor map; DPIA requirement and scope; the wellness-boundary wording rules; a pilot-agreement outline; a list of contracts to sign. **Record the outcome in `00` and re-check Gate 2 criteria.**
+
+---
+
+## Part C — Closed-test texts (received 2026-12-01)
+
+The founder supplied a working document, "VIVIA - bozza testi test chiuso" (Italian, English, French, Spanish): consent screen, privacy notice (art. 13 GDPR) and terms for a free six-week test for fewer than 20 approved adults resident in Italy (the founder's plan says 15-25: reconcile). **The document itself says it is a working document, not to be published as final.** The wording is in the app (`src/lib/legalTexts.js`, version `TEST-2026-12-v2`, terms version `2026-12`); controller: Hamza Darkouch, `cistaconsulting@gmail.com`. Open points are shown highlighted inside the app (13 per language).
+
+**Checklist carried by the document (all still open)**
+| Level | Item |
+|---|---|
+| Critical | Base44 DPA, sub-processors, transfers outside the EEA and safeguards (art. 28 applies even to a free test) |
+| Critical | Actual data region, provider access, retention and deletion of backups |
+| Critical | DPIA screening (art. 35), decided on risk and not only on the number of participants |
+| Critical | Security measures, access tests and breach procedure |
+| Critical | Intended use and possible application of Regulation (EU) 2017/745 (Base44 does not decide the qualification) |
+| To complete | Exact start date; postal address of the controller; retention of the recontact and launch contacts; retention of logs, consents and reviews |
+| To verify | Sign-in providers, mapping and notification services, who processes what; AI and payments really off; export, deletion and moderation; information to emergency contacts (third-party data, art. 14) |
+| Languages | Final legal and linguistic review of EN/FR/ES |
+
+**Statements in the document that do not match the app today**
+1. "Google/Microsoft sign-in": the app has Google and email with password only.
+2. "Reviews visible to participants only": they can be read without an account.
+3. "Access controls verified, automated security tests carried out": only a code reading and an anonymous probe exist; the cross-account test has not been run.
+4. "Generative AI disabled": true in the app since 2026-12-01 (flags and server), not yet published.
+
+Decision for the founder: close the checklist and the 13 open points, then replace the text; do not enrol patients before.
