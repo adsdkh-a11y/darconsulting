@@ -1,6 +1,6 @@
 # 11 — Base44 app review and brief for legal/regulatory counsel
 
-_Date: 2026-10-10; updated 2026-12-01 (A6, Part C). Created after founder decisions F3 (the Base44 app is the product) and F4 (obtain legal and regulatory advice) in `10` §1b. Tags: [V] verified · [H] hypothesis · [U] unknown._
+_Date: 2026-10-10; updated 2026-12-08 (A6, A7, Part C). Created after founder decisions F3 (the Base44 app is the product) and F4 (obtain legal and regulatory advice) in `10` §1b. Tags: [V] verified · [H] hypothesis · [U] unknown._
 
 > **Status of the Base44 app: not inspected.** No URL, export, screenshots or access has been provided in this project. **Nothing is known or claimed here about its security, hosting, data handling, features or quality.** This file is a review plan and a brief, to be completed when access exists. The founder reported that it is "ready for the App Store"; that statement is **unverified**.
 
@@ -111,13 +111,23 @@ Scope: the Base44 app "VivIAmeglio" (id `6ac8acfbbe067aec5260f40f`), code and en
 
 **Still open [V]**
 1. Cross-account access test (above).
-2. Public-readable community tables vs. the privacy notice (restrict access or change the wording).
+2. Public-readable community tables: the privacy notice and terms now say so (2026-12-08); restricting access remains an open choice.
 3. Files in storage are not deleted with the account.
 4. Analytics events (`user_registered`, `checkin_created`) are sent without checking the `analytics` consent.
 5. Wording that may read as advice or a clinical claim, not rewritten: the weekly insight on Home ("pain is X points higher than last week"; stress and sleep correlations for old data), the dormant landing copy "diagnosi più rapide" and "capisci i tuoi pattern prima della prossima riacutizzazione" (`landingContent.js`), the "activity" bands (remission / mild / moderate / high) in the Treatment area (off), the example "La dose attuale è ancora giusta per me?", and "Coach"/"Evita"/"Consiglio" labels (off). The scan covered only part of the Italian dictionary and a few screens; Home, FAQ, Pricing and the English texts were not read in full.
 6. Pricing and Premium are still visible in the app; whether payments are live is unknown. The association deck shows a freemium model that differs from the app's plans (EUR 6.99 per month, EUR 59.99 per year, 7-day trial).
 
 Consequence for hard stop rule 3 in `10`: items 1-6 of A5 are hidden or closed in the preview, **but the app is not cleared for real patients** until the open items above and the Part C checklist are closed and the changes are published.
+
+### A7. Product and data-quality changes after the closed-test preparation (2026-12-05 to 2026-12-08)
+
+All in the Base44 preview, none published. Listed because they touch what data is shown or saved.
+- **Home in three zones** (Now: nearest bathroom; Today: check-in; Visit: next appointment and "prepare my summary"). The Visit zone saves only a date (an Appointment titled "Visit"). The streak badge and the weekly written insight are hidden by flag; the "therapy adherence" chart is hidden too, because the check-in no longer asks about medication and the chart would show 0% forever.
+- **Reminders.** The cadence start day is now chosen by the person (before it was the day of creation), and "every 2 weeks" was added next to "every 15 days". The medication reminder shows the medication name on the lock screen; the founder decided to keep it, so medication names stay in the app. Tell testers how to hide previews in iOS.
+- **Place comments.** After saving, the sheet thanks the person and closes; a person has one comment per place (edited, not repeated). Duplicate test comments created earlier are still in the database.
+- **Notifications on iPhone.** The permission is requested only when the person taps "Turn on notifications" in Reminders, and only if the app was added to the Home Screen.
+- **Hosting decision.** The workspace does not have the plan that offers European data residency. The options (accept US storage with counsel's approval, upgrade, move data to a European database, move to other European infrastructure, or postpone) are for the founder and counsel. A personal MongoDB Atlas cluster exists but is not connected and must not hold real data.
+- **Distribution.** Testers can use the app as a Home Screen link (no APK needed; it updates when the app is published). An APK is only for Android users who want it.
 
 ---
 
@@ -188,10 +198,21 @@ The founder supplied a working document, "VIVIA - bozza testi test chiuso" (Ital
 | To verify | Sign-in providers, mapping and notification services, who processes what; AI and payments really off; export, deletion and moderation; information to emergency contacts (third-party data, art. 14) |
 | Languages | Final legal and linguistic review of EN/FR/ES |
 
-**Statements in the document that do not match the app today**
-1. "Google/Microsoft sign-in": the app has Google and email with password only.
-2. "Reviews visible to participants only": they can be read without an account.
-3. "Access controls verified, automated security tests carried out": only a code reading and an anonymous probe exist; the cross-account test has not been run.
-4. "Generative AI disabled": true in the app since 2026-12-01 (flags and server), not yet published.
+**Statements in the document that did not match the app (corrected in the app on 2026-12-08)**
+| Statement in the working document | What the app now says |
+|---|---|
+| "Google/Microsoft sign-in" | Email and password, or Google (there is no Microsoft sign-in) |
+| "Reviews visible to participants only" | Comments, ratings and place reports are public, shown with the alias, and technically readable without an account; do not write personal data in them |
+| "Access controls verified, automated security tests carried out" | Only that per-user access rules are configured and connections are encrypted. The cross-account test is **still not run**, so no "verified" claim is made |
+| "EU hosting declared, to be verified" | Base44 uses US servers by default and no European residency region is active for this trial; data may be stored and processed in the United States |
+| Date of a medical visit not listed | Listed among the data (the Home "Visit" zone stores it) |
+| "Generative AI disabled" | True since 2026-12-01 (flags and server); wording kept |
+
+The consent wording version is now `TEST-2026-12-v3` and the terms version `2026-12-b`, so everyone who accepted an earlier text is asked again.
+
+**Still open in the texts**
+1. The safeguards for the transfer to the United States are stated as "those of Base44's data processing agreement" with a highlighted **[DA CONFERMARE CON IL LEGALE]** marker. The DPA has not been read.
+2. The terms say "fewer than 20 adults"; the founder's plan is 15-25. To be reconciled.
+3. The four items marked "critical" in the checklist above (DPA and transfers, data region, DPIA, security and medical-device qualification) remain open.
 
 Decision for the founder: close the checklist and the 13 open points, then replace the text; do not enrol patients before.
