@@ -1,6 +1,6 @@
 # 03 — Competitive intelligence and market gaps
 
-_Date: 2026-10-10. Builds on `01-business-validation.md`, `02-customer-personas.md` and the earlier `docs/COMPETITIVE_ANALYSIS.md` (researched 2026-09-30)._
+_Date: 2026-10-10; updated 2026-12-07 (§11 and §12 added). Builds on `01-business-validation.md`, `02-customer-personas.md` and the earlier `docs/COMPETITIVE_ANALYSIS.md` (researched 2026-09-30)._
 
 > **Evidence limits.** Web pages could not be opened; findings come from **search-result summaries** of store listings, vendor pages and press. No app was installed or tested. Public reviews are sparse. **Nothing below is an app-store review quote, and no complaint is invented.** Where a feature is "not found", it may still exist.
 
@@ -181,3 +181,69 @@ Ties (ranks 2–3, 5–6, 8–10) are broken by customer impact, then evidence s
 3. **Place data quality** high enough that the toilet result is correct in most spot checks.
 4. Italian-language **content and wording reviewed by native speakers and a clinician**.
 5. **Retention** over 14–30 days is at least as good as the 43% pooled app-dropout benchmark implies for alternatives; otherwise the advantage is not durable.
+
+---
+
+## 11. Bathroom data coverage in five Italian cities (measured 2026-12-07) [V for the counts; the reading is mine]
+
+**What was measured.** For 15 fixed points (a centre, the main station and one outer district in each of Milano, Roma, Palermo, Torino, Bologna), the number of entries that exist **in OpenStreetMap** within 1,500 m: public toilets (`amenity=toilets`), places that may have a bathroom (shopping centres, supermarkets, fuel stations, stations, libraries, cinemas, theatres), and named restaurants, cafes, bars and fast food. This is **data present in the map, not bathrooms present on the ground**: there is no official list to compare with. One snapshot, public Overpass mirrors (often busy; every cell below was obtained, none is a failed query). Method and script: `vivia/scripts/osm-coverage-probe.mjs`.
+
+| Point | Public toilets | with a name | with opening hours | with accessibility tag | with fee tag | Places that may have one | Named eateries |
+|---|---|---|---|---|---|---|---|
+| Milano, Duomo | 39 | 0 | 4 | 9 | 21 | 102 | 1,113 |
+| Milano, Centrale | 16 | 0 | 4 | 10 | 14 | 93 | 1,114 |
+| Milano, Corvetto (outer) | 7 | 0 | 0 | 6 | 6 | 38 | 248 |
+| Roma, Colosseo | 43 | 1 | 1 | 19 | 29 | 89 | 763 |
+| Roma, Termini | 51 | 1 | 0 | 8 | 10 | 155 | 973 |
+| Roma, Centocelle (outer) | 1 | 0 | 0 | 1 | 0 | 53 | 117 |
+| Palermo, Teatro Massimo | 9 | 0 | 1 | 4 | 3 | 77 | 515 |
+| Palermo, Centrale | 12 | 0 | 2 | 8 | 5 | 55 | 349 |
+| Palermo, Borgo Nuovo (outer) | 0 | 0 | 0 | 0 | 0 | 15 | 12 |
+| Torino, Piazza Castello | 34 | 1 | 7 | 19 | 23 | 92 | 1,106 |
+| Torino, Porta Nuova | 47 | 0 | 5 | 25 | 28 | 103 | 981 |
+| Torino, Mirafiori (outer) | 8 | 0 | 1 | 5 | 6 | 37 | 84 |
+| Bologna, Piazza Maggiore | 40 | 2 | 5 | 26 | 36 | 155 | 872 |
+| Bologna, Centrale | 20 | 2 | 3 | 13 | 17 | 126 | 763 |
+| Bologna, Borgo Panigale (outer) | 0 | 0 | 0 | 0 | 0 | 12 | 19 |
+
+**Reading**
+1. **Centres and stations (10 points): 311 toilets in the map**, from 9 (Palermo) to 51 (Roma Termini). The quantity is workable for an urgency tool.
+2. **Outer districts (5 points): 16 toilets in total** (7, 1, 0, 8, 0). There, results depend on places that *may* have a bathroom and on what people report. Only 155 such places vs 1,047 in the centres, so even this is thin.
+3. **Quality is poor.** Of the 311 central toilets, 7 have a name (2%), 32 have opening hours (10%), 141 an accessibility tag (45%), 186 a fee tag (60%; the value was not read, so "paid" is not counted). Only 24 places across all points are tagged as having a toilet. So the app shows "Bagno pubblico" with no name and "hours not verified" almost every time.
+4. **Hypothesis [H]:** an urgent person in an outer district may get no usable result. The partner-venue idea (We Can't Wait model, `strategy/03` §12) and community reports matter most exactly there.
+
+**Consequences for the product** (proposals, not decisions)
+- Replace the generic name with the nearest street or landmark; show fee and accessibility tags as clear chips; say "hours not known".
+- Aim agreements with chains (service areas, supermarkets, fast food) at outer districts and transit hubs first.
+- Ask each tester to add three bathrooms from the "Report a bathroom" button in empty areas, then re-run the probe.
+- Look for municipal open data on public toilets to compare against the map [U: not checked whether it exists].
+
+**Limits.** One day, 15 points, 1,500 m radius. A toilet inside a station or venue may be for customers only. OpenStreetMap changes daily and is richest where volunteers are active.
+
+---
+
+## 12. Update 2026-12-07: what a new search added
+
+Evidence: search-result summaries and store listings; nothing was installed or tested. Vendor-written sources are marked.
+
+**New or better described**
+- **We Can't Wait** (Crohn's & Colitis Foundation, USA, launched Feb 2022): map of **45,000+ restrooms**, filled by **retailer and business partners plus user submissions**, with a digital "I can't wait" card; lead sponsor Eli Lilly. This is the closest precedent for VIVIA's partner-venue idea. How submissions are verified and how partner agreements work was **not found**.
+- **GoHere** (Crohn's and Colitis Canada), **Leva med IBD** (Sweden, with toilet finder), **My IBD Symptom Tracker** (tracker with a bathroom locator), **Bathroom Finder: Toilet Map** (general, OpenStreetMap-based).
+- **IBDiary**, **Crohn's Journey**, **Flarely** (AI journal, vendor-written comparison), **IBD Radar**, **Tract**, **Bearable**, **Bezzy IBD** (community) and **Guty** (France; symptoms and food log).
+- **Italy:** AppMICI (2013, made with AMICI and IG-IBD; current availability unknown). No current Italian-built app was found. My IBD Care has an Italian store listing.
+- **Literature:** a BMC Gastroenterology narrative review (Aug 2025) compares popular IBD apps for clinicians; a 2025 review reports few apps have professional involvement, patient-reported outcome features or real-time clinician channels, and only five support EHR integration. Feature-by-feature results were not read.
+
+**Where VIVIA still lacks something competitors have** (verified at listing level only)
+| Gap | Seen at |
+|---|---|
+| Clinical co-design and evidence | My IBD Care, Aidy |
+| Trusted educational content | My IBD Care (NHS and charity content) |
+| Clinical indices (HBI, SCCAI) | Aidy, Flarity. **Deliberately absent** in VIVIA (wellness position, no medical-device claim) |
+| Bristol stool scale | FlareCare. In VIVIA only in the (switched-off) stoma module |
+| Wearables / Apple Health | Flarity, My IBD Care. Built in VIVIA, switched off |
+| Sharing with the doctor beyond a PDF | Aidy, My IBD Care. VIVIA's link is switched off in the test |
+| Food diary | Aidy, Guty, FlareCare. Hidden in VIVIA for data minimisation |
+| Community | Bezzy IBD. Switched off in VIVIA |
+| A funder or channel | NHS, AbbVie, Lilly, Takeda. VIVIA: none yet (association channel under way) |
+
+**Next steps proposed:** hands-on trial of My IBD Care, We Can't Wait and Aidy (about one hour each, by the founder); a partner-venue programme proposal for AMICI modelled on We Can't Wait, starting from the empty areas in §11; one MICI centre willing to try the doctor summary.
