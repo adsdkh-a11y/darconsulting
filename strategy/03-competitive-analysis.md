@@ -239,7 +239,7 @@ Evidence: search-result summaries and store listings; nothing was installed or t
 | Clinical co-design and evidence | My IBD Care, Aidy |
 | Trusted educational content | My IBD Care (NHS and charity content) |
 | Clinical indices (HBI, SCCAI) | Aidy, Flarity. **Deliberately absent** in VIVIA (wellness position, no medical-device claim) |
-| Bristol stool scale | FlareCare. In VIVIA only in the (switched-off) stoma module |
+| Bristol stool scale | FlareCare. VIVIA now has seven own drawings as an optional step in the daily check-in (built 2026-12-09, live after Publish) |
 | Wearables / Apple Health | Flarity, My IBD Care. Built in VIVIA, switched off |
 | Sharing with the doctor beyond a PDF | Aidy, My IBD Care. VIVIA's link is switched off in the test |
 | Food diary | Aidy, Guty, FlareCare. Hidden in VIVIA for data minimisation |
@@ -247,3 +247,27 @@ Evidence: search-result summaries and store listings; nothing was installed or t
 | A funder or channel | NHS, AbbVie, Lilly, Takeda. VIVIA: none yet (association channel under way) |
 
 **Next steps proposed:** hands-on trial of My IBD Care, We Can't Wait and Aidy (about one hour each, by the founder); a partner-venue programme proposal for AMICI modelled on We Can't Wait, starting from the empty areas in §11; one MICI centre willing to try the doctor summary.
+
+---
+
+## 13. Update 2026-12-09: a direct Italian competitor for the map
+
+Evidence: two App Store screenshots sent by the founder (listing page and one review), seen 2026-12-09. Nothing was installed or tested by me. Counts are the store's own at that moment.
+
+**Where is the toilet** (developer: Andrea Baggio; Apple App Store; category **Entertainment**, age rating 4+)
+- **Store signals [V, from the screenshots]:** 4.7 stars from 192 ratings. The screenshots (in Italian) show: adding a bathroom with up to 5 photos, an address, pre-filled suggestions; and a gamified **trophy page** ("15 of 23 completed", slogan "become the new king of the bathroom"). A Milan address appears in the add-a-bathroom screen.
+- **Not known [NF]:** number of active users, number of bathrooms, how entries are verified or moderated, business model, whether it has an Android version.
+- **One review [V, one review, about two years old, 4 of 5 stars, title "non funziona"]:** a person with a chronic illness reports that the account area shows data that is not theirs and cannot be edited, that they cannot log out, and that the "talk to us" banner cannot be tapped; they also contacted the developer on Instagram. **One review is an anecdote, not a trend.** It is a useful reminder: log-out, account data and a reachable support contact must work.
+
+**Reading [mine]**
+- It competes with VIVIA's **map and "nearest bathroom"** only. It is a toilet-finder game in a non-health category, so it does not carry the health-data burden VIVIA has, and it offers none of the IBD-specific parts (check-in, doctor summary, urgency card, consent, export and deletion).
+- It does show that Italian users like **photos and light gamification** for bathroom reports, and that the idea has paying attention (192 ratings) without being a health product.
+- Where it is ahead: photos, game mechanics, probably more user-added entries. Where VIVIA is ahead: IBD focus, privacy controls, doctor-ready output.
+
+**What to take, with limits**
+- A light contribution counter for map reports and comments only. **Never** reward logging more symptoms.
+- Photos in reports: later, after moderation and metadata handling are planned. Not in the closed test.
+- Do not copy their names, art or trophies.
+
+**Checks proposed before the closed test [VIVIA, not yet done]:** log out and back in with the same account (iPhone and Android); delete an account and confirm the data is gone; confirm the support contact is visible inside the app.
+
