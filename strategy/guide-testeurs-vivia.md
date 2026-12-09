@@ -25,7 +25,7 @@ Ouvrez ensuite VIVIA depuis l'icône sur l'écran d'accueil.
 
 1. Choisissez Google ou e-mail + mot de passe. Pour l'e-mail, vérifiez votre boîte (pensez aux spams).
 2. Un écran de consentement s'affiche :
-   - **Où vivez-vous ?** (UE, Maroc, ailleurs) : vous choisissez vous-même, rien n'est détecté.
+   - **Test réservé aux adultes qui vivent en Italie.**
    - **3 cases obligatoires** : données de santé, vous avez 18 ans ou plus, conditions d'utilisation. Sans elles, on ne peut pas entrer.
    - **3 cases facultatives** (témoignages anonymisés, recontact, communication sur le lancement) : aucune n'est cochée d'avance et elles n'influencent pas l'accès.
 3. Vous pouvez modifier vos choix facultatifs quand vous voulez, dans **Confidentialité et données**.
@@ -86,7 +86,7 @@ Then open VIVIA from its icon on your home screen.
 
 1. Sign in with Google or with email + password. For email, check your inbox (and spam) to verify it.
 2. A consent screen appears:
-   - **Where do you live?** (EU, Morocco, elsewhere): you choose it yourself, nothing is detected.
+   - **The test is for adults who live in Italy.**
    - **3 required boxes**: health data, you are 18 or older, terms of use. Without them you cannot enter.
    - **3 optional boxes** (anonymised testimonials, recontact, launch news): none is ticked in advance and they do not affect access.
 3. You can change the optional choices at any time in **Privacy and data**.
@@ -147,7 +147,7 @@ Poi apri VIVIA dall'icona sulla schermata Home.
 
 1. Entra con Google oppure con email e password. Con l'email, controlla la posta (anche lo spam) per verificarla.
 2. Compare la schermata del consenso:
-   - **Dove vivi?** (UE, Marocco, altrove): lo scegli tu, nulla viene rilevato.
+   - **Il test è riservato a maggiorenni che vivono in Italia.**
    - **3 caselle obbligatorie**: dati di salute, hai almeno 18 anni, termini del servizio. Senza queste non si entra.
    - **3 caselle facoltative** (testimonianze anonimizzate, ricontatto, comunicazione sul lancio): nessuna è spuntata in anticipo e non influiscono sull'accesso.
 3. Puoi cambiare le scelte facoltative quando vuoi in **Privacy e dati**.
