@@ -145,7 +145,7 @@ Poi apri VIVIA dall'icona sulla schermata Home.
 
 ## 2. Crea il tuo account
 
-1. Entra con Google oppure con email e password. Con l'email, controlla la posta (anche lo spam) per verificarla.
+1. Crea l'account con la tua email e una password. Ti arriva un codice di verifica via email (controlla anche lo spam).
 2. Compare la schermata del consenso:
    - **Il test è riservato a maggiorenni che vivono in Italia.**
    - **3 caselle obbligatorie**: dati di salute, hai almeno 18 anni, termini del servizio. Senza queste non si entra.
