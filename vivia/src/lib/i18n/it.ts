@@ -563,4 +563,10 @@ export const it: Partial<Record<DictKey, string>> = {
 
   "err.unauthorized": "Accedi di nuovo.",
   "map.distance": "{d}",
+  "map.minShort": "min",
+  "map.cantWait": "Non ce la faccio",
+  "map.search": "Cerca luoghi vicini",
+  "tell.headline": "Dillo con naturalezza",
+  "tell.hint": "Racconta sintomi, terapia, umore o qualsiasi cosa sia stata importante oggi.",
+  "prof.subtitle": "Le tue impostazioni, i tuoi accessi e le tue preferenze.",
 };

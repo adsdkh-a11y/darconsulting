@@ -540,4 +540,10 @@ export const es: Partial<Record<DictKey, string>> = {
   "travel.places": "Descubre lo esencial en tu destino",
   "travel.soon": "Llegarán más funciones de viaje: destinos guardados y mapas sin conexión.",
   "err.unauthorized": "Vuelve a iniciar sesión.",
+  "map.minShort": "min",
+  "map.cantWait": "No puedo esperar",
+  "map.search": "Buscar lugares cercanos",
+  "tell.headline": "Dilo con naturalidad",
+  "tell.hint": "Habla de síntomas, medicación, ánimo o de cualquier cosa que haya importado hoy.",
+  "prof.subtitle": "Tus ajustes, accesos y preferencias.",
 };

@@ -562,6 +562,12 @@ export const en = {
   "travel.soon": "More travel features are coming: saved destinations and offline maps.",
 
   "err.unauthorized": "Please sign in again.",
+  "map.minShort": "min",
+  "map.cantWait": "I can't wait",
+  "map.search": "Search nearby places",
+  "tell.headline": "Say it naturally",
+  "tell.hint": "Talk about symptoms, medication, mood or anything that mattered today.",
+  "prof.subtitle": "Your settings, access and preferences.",
 };
 
 export type DictKey = keyof typeof en;
