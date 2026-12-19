@@ -1,0 +1,30 @@
+{
+  "lot": {
+    "description": "Bracciale 18k, 16,50 g, base d'asta 1.005 EUR (martello = base: caso migliore)",
+    "weight_g": 16.5,
+    "purity": 0.75,
+    "hammer_eur": 1005.0,
+    "phi": false
+  },
+  "auction": {
+    "buyer_premium_pct": 25.0,
+    "vat_on_premium_pct": 22.0,
+    "shipping_insurance_eur": 30.0,
+    "assay_eur": 0.0
+  },
+  "market": {
+    "spot_eur_per_oz": 3900.0
+  },
+  "fx": {
+    "eur_mad_buy": 10.8,
+    "eur_mad_sale": 10.8,
+    "spread_pct": 1.5
+  },
+  "morocco": {
+    "price_mad_per_g_18k": 1050.0,
+    "dealer_discount_pct": 3.0,
+    "import_taxes_pct": 0.0,
+    "hallmark_and_other_mad": 0.0
+  },
+  "target_roi_pct": 5.0
+}

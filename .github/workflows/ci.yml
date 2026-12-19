@@ -50,3 +50,14 @@ jobs:
       - name: Dependency audit (high severity and above)
         run: npm audit --omit=dev --audit-level=high
         continue-on-error: true
+
+  gold-arbitrage:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: python -m unittest discover -v gold-arbitrage
+      - run: python gold-arbitrage/gold_arbitrage.py gold-arbitrage/bracciale_16_50g.json
