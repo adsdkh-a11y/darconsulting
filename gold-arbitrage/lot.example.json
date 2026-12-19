@@ -2,10 +2,11 @@
   "lot": {
     "weight_g": 100.0,
     "purity": 0.75,
-    "hammer_eur": 8000.0
+    "hammer_eur": 8000.0,
+    "phi": false
   },
   "auction": {
-    "buyer_premium_pct": 22.0,
+    "buyer_premium_pct": 25.0,
     "vat_on_premium_pct": 22.0,
     "shipping_insurance_eur": 80.0,
     "assay_eur": 0.0
@@ -19,7 +20,7 @@
     "spread_pct": 1.5
   },
   "morocco": {
-    "price_mad_per_g_fine": 1400.0,
+    "price_mad_per_g_18k": 1050.0,
     "dealer_discount_pct": 3.0,
     "import_taxes_pct": 0.0,
     "hallmark_and_other_mad": 0.0
